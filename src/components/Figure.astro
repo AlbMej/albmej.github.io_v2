@@ -7,7 +7,7 @@ interface Props {
 
 const { src, alt, caption } = Astro.props;
 const route = Astro.url.pathname.replace(/\/+$/, '');
-const resolvedSrc = /^(?:\/|https?:\/\/)/i.test(src)
+const resolvedSrc = /^(?:\/|https?:\/\/|data:image\/svg\+xml[,;])/i.test(src)
   ? src
   : `${route}/${src.replace(/^\.\//, '')}`;
 ---
